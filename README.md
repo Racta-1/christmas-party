@@ -1,4 +1,4 @@
-# Christmas Party with The Oladeyi's
+# Christmas Party with The Oladeyis'
 
 A small web app for inviting guests, collecting RSVPs and running a secret gift draw ($15 limit).
 

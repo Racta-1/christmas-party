@@ -1,5 +1,5 @@
 export const party = {
-  title: "Christmas Party with The Oladeyi's",
+  title: "Christmas Party with The Oladeyis'",
   date: "Friday, December 25, 2026",
   time: "12:00 PM",
   address: "2501 Veterans Memorial Pkwy",
