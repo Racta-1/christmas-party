@@ -1,0 +1,174 @@
+:root {
+  --red: #9e1b32;
+  --red-dark: #6e1022;
+  --green: #1f4d3a;
+  --green-dark: #123326;
+  --gold: #c9a227;
+  --gold-light: #f1dc8f;
+  --cream: #fbf6ec;
+  --ink: #2a2a2a;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(201, 162, 39, 0.18), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(158, 27, 50, 0.35), transparent 45%),
+    linear-gradient(160deg, var(--green-dark), var(--green) 55%, var(--green-dark));
+  background-attachment: fixed;
+}
+
+/* Gentle falling snow made of layered dots */
+.snow {
+  position: fixed;
+  inset: -100% 0 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 120px 80px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(3px 3px at 200px 150px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 300px 40px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 60px 190px, rgba(255,255,255,0.7), transparent);
+  background-size: 340px 220px;
+  animation: snow 18s linear infinite;
+  opacity: 0.6;
+}
+@keyframes snow { to { transform: translateY(50%); } }
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 36px 32px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 8px var(--red), 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.card.narrow { max-width: 380px; }
+.card.wide { max-width: 860px; }
+
+.banner { text-align: center; margin-bottom: 24px; }
+.ornaments { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; }
+.ornament {
+  width: 18px; height: 18px; border-radius: 50%;
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.2);
+}
+.ornament.red { background: var(--red); }
+.ornament.gold { background: var(--gold); }
+.ornament.green { background: var(--green); }
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--green);
+  font-weight: 600;
+}
+
+h1, h2, .match, .host-title {
+  font-family: var(--serif);
+  color: var(--red);
+}
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin: 8px 0; line-height: 1.15; }
+h2 { font-size: 1.4rem; margin: 0 0 12px; text-align: center; }
+.host-title { font-size: 1.6rem; margin: 0 0 16px; }
+.subtitle { margin: 4px 0 0; font-size: 1.05rem; color: var(--green-dark); }
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 18px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px dashed var(--gold);
+}
+.details dt {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--red); font-weight: 700;
+}
+.details dd { margin: 4px 0 0; font-weight: 500; }
+
+.note, .status { text-align: center; line-height: 1.5; }
+.status { padding: 12px 14px; border-radius: 10px; background: #fff; border-left: 4px solid var(--gold); text-align: left; }
+.status.yes { border-left-color: var(--green); }
+.status.no { border-left-color: var(--red); }
+
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.buttons form { flex: 1 1 200px; display: flex; }
+
+.btn {
+  flex: 1;
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: #fff;
+  color: var(--green-dark);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.yes { background: var(--green); color: #fff; }
+.btn.no { background: #fff; color: var(--red); border-color: var(--red); }
+.btn.no.chosen { background: var(--red); color: #fff; }
+.btn.yes.chosen { box-shadow: 0 0 0 3px var(--gold-light); }
+.btn.small { flex: none; padding: 6px 12px; font-size: 0.85rem; }
+.btn.ghost { border-color: transparent; color: var(--red); background: transparent; }
+
+.reveal {
+  text-align: center;
+  padding: 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  color: #fff;
+}
+.reveal .eyebrow { color: var(--gold-light); }
+.reveal .match { color: var(--gold-light); font-size: 2rem; margin: 8px 0; }
+
+.stack { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.stack label { font-weight: 600; color: var(--green-dark); }
+input, textarea {
+  font: inherit; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid #cdbf9c; background: #fff;
+}
+
+.host-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.stats div { flex: 1; min-width: 120px; background: #fff; padding: 10px 14px; border-radius: 10px; border-top: 4px solid var(--gold); }
+.stats strong { font-size: 1.5rem; color: var(--red); margin-right: 4px; }
+
+.guests { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; border-radius: 10px; overflow: hidden; }
+.guests th, .guests td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee3c8; }
+.guests th { background: var(--green); color: #fff; font-weight: 600; font-size: 0.85rem; }
+
+.pill { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.pill.yes { background: #dcefe4; color: var(--green-dark); }
+.pill.no { background: #f6dade; color: var(--red-dark); }
+.pill.waiting { background: #f4ecd2; color: #6b5a1d; }
+
+@media (max-width: 520px) {
+  .card { padding: 28px 18px; }
+  .details { grid-template-columns: 1fr; }
+  .guests th:nth-child(3), .guests td:nth-child(3) { white-space: nowrap; }
+}
