@@ -6,7 +6,7 @@ A small web app for inviting guests, collecting RSVPs and running a secret gift 
 
 - **Host page (`/host`)**: sign in with the host password, add guests (one name per line), and copy each guest's personal invite link.
 - **Invite page (`/invite/<code>`)**: each guest sees the party details and answers Yes or No. They can change their answer until RSVPs close.
-- **Secret draw**: at the end of **Dec 20 (Central time)** RSVPs close and the draw runs automatically the first time anyone opens the app. Only guests who said yes are included. Nobody draws themselves, everyone is drawn exactly once, and each guest sees only their own match on their link. Even the host page doesn't show the pairs.
+- **Secret draw**: at **12 PM on Dec 20 (Central time)** RSVPs close and the draw runs automatically the first time anyone opens the app. Only guests who said yes are included. Nobody draws themselves, everyone is drawn exactly once, and each guest sees only their own match on their link. Even the host page doesn't show the pairs.
 
 ## Deploy on Vercel
 

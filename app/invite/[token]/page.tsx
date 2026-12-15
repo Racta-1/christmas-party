@@ -3,6 +3,7 @@ import { party, rsvpClosed } from "@/lib/config";
 import { getGuest, getMatch } from "@/lib/party";
 import { Banner, Details } from "../../components";
 import { respond } from "./actions";
+import { SubmitButton } from "./SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -20,29 +21,51 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
       <Banner subtitle={`Merry Christmas, ${guest.name}!`} />
       <Details />
 
+      {!closed && guest.rsvp === "yes" && (
+        <section className="confirmed yes">
+          <p className="big-check" aria-hidden="true">🎄</p>
+          <h2>You&rsquo;re coming!</h2>
+          <p className="lead">Your RSVP is saved. We can&rsquo;t wait to see you, {firstName}!</p>
+        </section>
+      )}
+
+      {!closed && guest.rsvp === "yes" && (
+        <section className="next-step">
+          <h3>🎁 Come back for your secret gift match</h3>
+          <p>
+            On <strong>{party.revealOn}</strong>, open this same link again to find out who you&rsquo;re buying a
+            gift for.
+          </p>
+          <p className="hint">Bookmark this page or keep the message your invite came in.</p>
+          <a className="btn gold" href={`/invite/${token}/reminder.ics`}>
+            📅 Add a reminder to my calendar
+          </a>
+        </section>
+      )}
+
+      {!closed && guest.rsvp === "no" && (
+        <section className="confirmed no">
+          <h2>We&rsquo;ll miss you!</h2>
+          <p className="lead">Thanks for letting us know. If your plans change, you can still say yes until {party.rsvpBy}.</p>
+        </section>
+      )}
+
       {!closed && (
         <section className="rsvp">
-          <h2>Will you be there?</h2>
-          {guest.rsvp === "yes" && (
-            <p className="status yes">
-              You&rsquo;re coming! On December 20 you&rsquo;ll find out here who you&rsquo;re buying a gift for.
-            </p>
-          )}
-          {guest.rsvp === "no" && (
-            <p className="status no">We&rsquo;ll miss you. You can change your answer until {party.rsvpBy}.</p>
-          )}
+          {guest.rsvp === null ? <h2>Will you be there?</h2> : <p className="change">Changed your mind?</p>}
           <div className="buttons">
-            <form action={respond.bind(null, token, "yes")}>
-              <button className={`btn yes ${guest.rsvp === "yes" ? "chosen" : ""}`}>
-                Yes, I&rsquo;ll be there
-              </button>
-            </form>
-            <form action={respond.bind(null, token, "no")}>
-              <button className={`btn no ${guest.rsvp === "no" ? "chosen" : ""}`}>
-                Sorry, I can&rsquo;t make it
-              </button>
-            </form>
+            {guest.rsvp !== "yes" && (
+              <form action={respond.bind(null, token, "yes")}>
+                <SubmitButton className="btn yes">Yes, I&rsquo;ll be there</SubmitButton>
+              </form>
+            )}
+            {guest.rsvp !== "no" && (
+              <form action={respond.bind(null, token, "no")}>
+                <SubmitButton className="btn no">Sorry, I can&rsquo;t make it</SubmitButton>
+              </form>
+            )}
           </div>
+          {guest.rsvp === null && <p className="hint center">Please answer by {party.rsvpBy}.</p>}
         </section>
       )}
 
