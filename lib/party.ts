@@ -55,6 +55,15 @@ export async function addGuest(name: string): Promise<Guest> {
   return guest;
 }
 
+export async function renameGuest(token: string, name: string): Promise<void> {
+  const clean = name.trim().slice(0, 80);
+  if (!clean) throw new Error("Name can't be empty.");
+  const guest = await getGuest(token);
+  if (!guest) throw new Error("Unknown guest.");
+  guest.name = clean;
+  await getStore().hset(GUESTS, token, JSON.stringify(guest));
+}
+
 export async function removeGuest(token: string): Promise<void> {
   if (await getDraw()) throw new Error("The draw has already run.");
   await getStore().hdel(GUESTS, token);

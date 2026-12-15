@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkPassword, endHostSession, isHost, startHostSession } from "@/lib/auth";
-import { addGuest, removeGuest } from "@/lib/party";
+import { addGuest, removeGuest, renameGuest } from "@/lib/party";
 
 export async function login(formData: FormData) {
   const password = String(formData.get("password") ?? "");
@@ -31,5 +31,12 @@ export async function addGuests(formData: FormData) {
 export async function deleteGuest(token: string) {
   if (!(await isHost())) redirect("/host");
   await removeGuest(token);
+  revalidatePath("/host");
+}
+
+export async function editGuestName(token: string, formData: FormData) {
+  if (!(await isHost())) redirect("/host");
+  const name = String(formData.get("name") ?? "").trim();
+  if (name) await renameGuest(token, name);
   revalidatePath("/host");
 }

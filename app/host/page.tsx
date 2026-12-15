@@ -3,7 +3,8 @@ import { party, rsvpClosed, rsvpDeadline } from "@/lib/config";
 import { isHost } from "@/lib/auth";
 import { getDraw, listGuests } from "@/lib/party";
 import { DatabaseNotConfigured, getStore } from "@/lib/store";
-import { addGuests, deleteGuest, login, logout } from "./actions";
+import { addGuests, deleteGuest, editGuestName, login, logout } from "./actions";
+import { EditName } from "./EditName";
 import { CopyLink } from "./CopyLink";
 
 export const dynamic = "force-dynamic";
@@ -117,7 +118,9 @@ export default async function HostPage({
           )}
           {guests.map((g) => (
             <tr key={g.token}>
-              <td>{g.name}</td>
+              <td>
+                <EditName name={g.name} action={editGuestName.bind(null, g.token)} />
+              </td>
               <td>
                 <span className={`pill ${g.rsvp ?? "waiting"}`}>
                   {g.rsvp === "yes" ? "Coming" : g.rsvp === "no" ? "Not coming" : "Waiting"}
