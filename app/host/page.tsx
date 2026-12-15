@@ -45,10 +45,15 @@ export default async function HostPage({
     );
   }
 
+  // Invite links always use the public site address. Vercel's per-deployment
+  // addresses (christmas-party-abc123-...vercel.app) ask visitors to log in.
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const origin = `${proto}://${host}`;
+  const publicUrl = process.env.PUBLIC_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const origin = publicUrl
+    ? (publicUrl.startsWith("http") ? publicUrl : `https://${publicUrl}`).replace(/\/$/, "")
+    : `${proto}://${host}`;
 
   const guests = await listGuests();
   const draw = await getDraw();
