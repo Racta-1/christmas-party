@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { party, rsvpClosed, rsvpDeadline } from "@/lib/config";
 import { isHost } from "@/lib/auth";
 import { getDraw, listGuests } from "@/lib/party";
+import { DatabaseNotConfigured, getStore } from "@/lib/store";
 import { addGuests, deleteGuest, login, logout } from "./actions";
 import { CopyLink } from "./CopyLink";
 
@@ -25,6 +26,21 @@ export default async function HostPage({
           <input type="password" name="password" placeholder="Password" required autoFocus />
           <button className="btn yes">Sign in</button>
         </form>
+      </article>
+    );
+  }
+
+  try {
+    getStore();
+  } catch (e) {
+    if (!(e instanceof DatabaseNotConfigured)) throw e;
+    return (
+      <article className="card narrow">
+        <h1 className="host-title">Almost there!</h1>
+        <p className="status no">
+          The app can&rsquo;t find its database. In your Vercel project, open <strong>Storage</strong>, create or
+          connect an <strong>Upstash for Redis</strong> database to this project, then <strong>redeploy</strong>.
+        </p>
       </article>
     );
   }

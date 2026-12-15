@@ -65,20 +65,42 @@ function memoryStore(): Store {
   };
 }
 
+export class DatabaseNotConfigured extends Error {}
+
+/**
+ * Finds the Upstash settings Vercel adds when you connect the database.
+ * Depending on how it was connected, the names can be KV_REST_API_URL,
+ * UPSTASH_REDIS_REST_URL, or either of those with a custom prefix
+ * (for example STORAGE_KV_REST_API_URL).
+ */
+export function redisSettings(env: Record<string, string | undefined> = process.env): { url?: string; token?: string } {
+  const pick = (suffixes: string[]) => {
+    for (const suffix of suffixes) {
+      if (env[suffix]) return env[suffix];
+      const key = Object.keys(env).find((k) => k.endsWith(`_${suffix}`) && env[k]);
+      if (key) return env[key];
+    }
+    return undefined;
+  };
+  return {
+    url: pick(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]),
+    token: pick(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]),
+  };
+}
+
 let store: Store | undefined;
 
 export function getStore(): Store {
   if (store) return store;
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { url, token } = redisSettings();
   if (url && token) {
     store = redisStore(url, token);
   } else if (process.env.NODE_ENV !== "production") {
     console.warn("No Redis settings found, using an in-memory store.");
     store = memoryStore();
   } else {
-    throw new Error(
-      "Database not configured: add Upstash for Redis to this Vercel project.",
+    throw new DatabaseNotConfigured(
+      "Database not configured: connect Upstash for Redis to this Vercel project, then redeploy.",
     );
   }
   return store;
